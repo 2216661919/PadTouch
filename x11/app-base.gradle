@@ -1,0 +1,35 @@
+plugins {
+    id 'com.android.application'
+}
+android {
+    namespace 'com.termux.x11'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+    defaultConfig {
+        applicationId 'io.padwork.x11'
+        minSdk 24
+        targetSdk 34
+        versionCode 17
+        versionName '1.03.02-pad.1'
+        buildConfigField 'String', 'COMMIT', '"b86f298551269c90e04e56810a448e4666fc670b-pad"'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    buildTypes.debug {
+        debuggable false
+        jniDebuggable false
+        signingConfig signingConfigs.debug
+        minifyEnabled false
+    }
+    buildFeatures { aidl true; buildConfig true }
+    packagingOptions { jniLibs { useLegacyPackaging false } }
+}
+dependencies {
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.1.0'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7'
+    implementation 'androidx.preference:preference:1.2.1'
+    compileOnly project(':stub')
+}
+def hostApplicationId = 'io.padwork.x11'
